@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Private Panel | Velz Pterodactyl</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter, Orbitron, Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-color: #0a0c14;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND dari foto yang diberikan */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://files.catbox.moe/n30mlr.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            z-index: -2;
+        }
+
+        /* Overlay gelap premium agar teks dan form kontras */
+        .dark-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.5));
+            backdrop-filter: blur(3px);
+            z-index: -1;
+        }
+
+        /* Efek grid futuristik halus */
+        .grid-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 255, 0.06) 1px, transparent 1px);
+            background-size: 45px 45px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Container utama */
+        .login-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 1.5rem;
+            position: relative;
+            z-index: 10;
+            animation: fadeSlideUp 0.5s ease-out;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Card login premium */
+        .login-card {
+            background: rgba(8, 12, 25, 0.75);
+            backdrop-filter: blur(16px);
+            border-radius: 56px;
+            padding: 2rem 1.8rem 2.2rem;
+            box-shadow: 0 40px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 255, 255, 0.25);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 200, 255, 0.2);
+        }
+
+        /* Header teks sesuai permintaan */
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .main-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFE5B4, #FFB347, #FF6A00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+        }
+        .sub-title {
+            font-size: 0.7rem;
+            color: #bdae86;
+            background: rgba(0, 0, 0, 0.5);
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            margin-top: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Input group style */
+        .input-group {
+            margin-bottom: 1.4rem;
+            position: relative;
+        }
+        .input-group i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: #00e0ff;
+            transition: 0.2s;
+            pointer-events: none;
+        }
+        .input-field {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            font-size: 1rem;
+            font-weight: 500;
+            background: rgba(0, 15, 35, 0.85);
+            border: 1.5px solid rgba(0, 200, 255, 0.4);
+            border-radius: 60px;
+            color: #f0f5ff;
+            font-family: 'Inter', monospace;
+            transition: all 0.25s;
+            outline: none;
+        }
+        .input-field:focus {
+            border-color: #00ddff;
+            box-shadow: 0 0 15px rgba(0, 200, 255, 0.5);
+            background: rgba(0, 20, 45, 0.95);
+        }
+        .input-field::placeholder {
+            color: #6a7fae;
+            font-weight: 400;
+        }
+
+        /* Tombol login */
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(95deg, #FF6A00, #FF00AA, #7B2F9E);
+            border: none;
+            padding: 1rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 5px 20px rgba(255, 50, 100, 0.4);
+            margin-top: 0.6rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: 0.5s;
+        }
+        .login-btn:hover::before {
+            left: 100%;
+        }
+        .login-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(95deg, #FF8533, #FF33CC, #9B4DCA);
+            box-shadow: 0 12px 28px rgba(255, 80, 120, 0.6);
+        }
+        .login-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Message box (sukses / error) */
+        .message-box {
+            margin-top: 1.2rem;
+            padding: 0.7rem 1rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            text-align: center;
+            font-weight: 600;
+            backdrop-filter: blur(12px);
+            transition: 0.2s;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            letter-spacing: 0.3px;
+        }
+        .message-box.error {
+            background: rgba(200, 40, 40, 0.9);
+            color: #ffe0b5;
+            border-left: 4px solid #ffaa44;
+            display: flex;
+        }
+        .message-box.success {
+            background: rgba(0, 180, 100, 0.9);
+            color: #fff5e0;
+            border-left: 4px solid #00ffaa;
+            display: flex;
+        }
+
+        /* Footer */
+        .footer-creds {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.65rem;
+            color: #9aa9d4;
+        }
+        .footer-creds i {
+            margin-right: 5px;
+            color: #00e0ff;
+        }
+
+        /* efek loading */
+        .loading-spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 520px) {
+            .login-container {
+                margin: 1rem;
+            }
+            .login-card {
+                padding: 1.5rem 1.2rem;
+            }
+            .main-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Animasi shake untuk error */
+        @keyframes shakeCard {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-3px); }
+            80% { transform: translateX(3px); }
+            100% { transform: translateX(0); }
+        }
+        .shake-animation {
+            animation: shakeCard 0.4s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="dark-overlay"></div>
+    <div class="grid-pattern"></div>
+
+    <div class="login-container">
+        <div class="login-card" id="loginCard">
+            <div class="login-header">
+                <div class="main-title">LOGIN UNTUK MASUK KE PANEL</div>
+                <div class="sub-title">PANEL PTERODACTYL CREATED BY VELZ ©</div>
+            </div>
+
+            <form id="loginForm" action="#" method="POST">
+                <div class="input-group">
+                    <i class="fas fa-user-shield"></i>
+                    <input type="text" id="username" class="input-field" placeholder="Username Panel" autocomplete="off" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-key"></i>
+                    <input type="password" id="password" class="input-field" placeholder="Password Private" autocomplete="off" required>
+                </div>
+                <button type="submit" id="loginButton" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> VERIFIKASI AKSES
+                </button>
+                <div id="messageBox" class="message-box"></div>
+            </form>
+            <div class="footer-creds">
+                <i class="fas fa-dragon"></i> Pterodactyl Panel | Velz Private Server
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Kredensial yang benar
+        const VALID_USERNAME = "panel";
+        const VALID_PASSWORD = "private";
+        // Website tujuan setelah login berhasil
+        const REDIRECT_URL = "https://ridho.perzxlystore.my.id/server/54ba32bb";
+
+        // DOM Elements
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('loginButton');
+        const messageBox = document.getElementById('messageBox');
+        const loginCard = document.getElementById('loginCard');
+
+        // Fungsi untuk menampilkan pesan (error atau sukses)
+        function showMessage(type, text) {
+            messageBox.className = 'message-box'; // reset
+            messageBox.innerHTML = '';
+            if (type === 'error') {
+                messageBox.classList.add('error');
+                messageBox.innerHTML = `<i class="fas fa-skull-crossbones"></i> ${text}`;
+            } else if (type === 'success') {
+                messageBox.classList.add('success');
+                messageBox.innerHTML = `<i class="fas fa-check-double"></i> ${text}`;
+            }
+            messageBox.style.display = 'flex';
+            
+            // Jika error, tambahkan animasi shake ke card
+            if (type === 'error') {
+                loginCard.classList.add('shake-animation');
+                setTimeout(() => {
+                    loginCard.classList.remove('shake-animation');
+                }, 500);
+            }
+        }
+
+        function hideMessage() {
+            messageBox.style.display = 'none';
+            messageBox.className = 'message-box';
+        }
+
+        // Reset pesan saat user mulai mengetik
+        usernameInput.addEventListener('input', () => {
+            hideMessage();
+        });
+        passwordInput.addEventListener('input', () => {
+            hideMessage();
+        });
+
+        // Handle form submit
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+            
+            if (!username || !password) {
+                showMessage('error', 'YAH BEGO GA TAU PASWORD NYA DIEM AJA KONTOL');
+                return;
+            }
+            
+            // Tampilkan loading di tombol
+            const originalBtnHTML = loginBtn.innerHTML;
+            loginBtn.innerHTML = `<span class="loading-spinner"></span> Memverifikasi...`;
+            loginBtn.disabled = true;
+            
+            // Simulasi verifikasi (delay smooth)
+            setTimeout(() => {
+                if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+                    // Login sukses sesuai permintaan: tampilkan pesan sukses dulu lalu redirect
+                    showMessage('success', 'SELAMAT PASSWORD ANDA BENAR');
+                    loginBtn.innerHTML = `<i class="fas fa-spinner fa-pulse"></i> Mengarahkan ke Panel...`;
+                    // Redirect ke website setelah pesan muncul
+                    setTimeout(() => {
+                        window.location.href = REDIRECT_URL;
+                    }, 1200);
+                } else {
+                    // Login gagal: tampilkan teks yang diminta
+                    showMessage('error', 'YAH BEGO GA TAU PASWORD NYA DIEM AJA KONTOL');
+                    loginBtn.innerHTML = originalBtnHTML;
+                    loginBtn.disabled = false;
+                    // Kosongkan field password untuk keamanan (opsional)
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                }
+            }, 800);
+        });
+
+        // Efek tambahan: glow border dinamis pada card
+        setInterval(() => {
+            if (loginCard) {
+                const hue = (Date.now() / 40) % 360;
+                loginCard.style.boxShadow = `0 40px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px hsl(${hue}, 80%, 60%)`;
+            }
+        }, 1500);
+        
+        console.log("Panel Server Private Velz | Ready");
+    </script>
+</body>
+</html>
